@@ -9,7 +9,7 @@
 /* ---------- 1. Конфигурация ---------- */
 const CONFIG = {
   // Client ID — публичный идентификатор, его можно хранить в коде.
-  CLIENT_ID: 'ВСТАВЬТЕ_СЮДА_ВАШ_CLIENT_ID.apps.googleusercontent.com',
+  CLIENT_ID: '436536984656-88nm9q8m9hgg871pjsavk4mlvp3v1itu.apps.googleusercontent.com',
   SCOPE: 'https://www.googleapis.com/auth/calendar.events',
   CALENDAR_API: 'https://www.googleapis.com/calendar/v3/calendars/primary/events',
   EVENT_TITLE: 'Эд: занято',           // можно заменить на "Работа"
