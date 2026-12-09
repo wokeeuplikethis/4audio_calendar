@@ -1,0 +1,178 @@
+/* ==========================================================
+   Планировщик смен — стили (тёмная тема, mobile-first)
+   ========================================================== */
+
+:root {
+  --bg: #12141a;
+  --surface: #1b1e27;
+  --surface-2: #242835;
+  --line: #2f3443;
+  --text: #e8eaf0;
+  --muted: #8b91a3;
+  --accent: #f0b84a;      /* янтарный: рабочий блок / главные действия */
+  --accent-ink: #1a1405;
+  --google: #5ac8a0;      /* точка "есть событие в Google" */
+  --danger: #ff6b6b;
+  --radius: 14px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-top: var(--safe-top);
+  overflow-x: hidden;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Верхняя панель ---------- */
+.topbar {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  position: sticky; top: var(--safe-top); z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 9px 14px;
+  border-radius: 10px;
+  transition: background .15s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn-google.signed { border-color: var(--google); color: var(--google); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn-small { padding: 6px 10px; font-size: 14px; }
+.btn-wide { width: 100%; padding: 13px; }
+.link-btn { background: none; border: 0; color: var(--muted); padding: 6px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line);
+  font-size: 22px; line-height: 1;
+}
+
+/* ---------- Календарь ---------- */
+.app { padding: 12px 14px calc(24px + var(--safe-bottom)); max-width: 560px; margin: 0 auto; }
+
+.month-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.month-title { margin: 0; font-size: 20px; font-weight: 600; text-transform: capitalize; }
+
+.weekdays, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.weekdays span { text-align: center; color: var(--muted); font-size: 13px; padding: 4px 0; }
+
+.day {
+  aspect-ratio: 1 / 1.05;
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  padding: 0;
+}
+.day.empty { background: transparent; pointer-events: none; }
+.day.weekend .num { color: #c9a7a7; }
+.day.today { border-color: var(--accent); }
+.day.today .num { color: var(--accent); font-weight: 700; }
+.day:active { background: var(--surface-2); }
+
+.dots { display: flex; gap: 4px; height: 6px; }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+.dot-local { background: var(--accent); }
+.dot-google { background: var(--google); }
+
+.legend { display: flex; gap: 16px; justify-content: center; margin-top: 14px; color: var(--muted); font-size: 13px; }
+.legend .dot { margin-right: 6px; }
+
+/* ---------- Bottom sheet ---------- */
+.backdrop {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(0, 0, 0, .55);
+  opacity: 0; transition: opacity .25s;
+}
+.backdrop.show { opacity: 1; }
+
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 11;
+  max-height: 90vh; max-height: 90dvh;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  transform: translateY(105%);
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+  max-width: 560px; margin: 0 auto;
+}
+.sheet.open { transform: translateY(0); }
+
+.sheet-handle { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 8px auto 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 4px; }
+.sheet-head h2 { margin: 0; font-size: 18px; text-transform: capitalize; }
+.sheet-body { overflow-y: auto; padding: 8px 16px; -webkit-overflow-scrolling: touch; }
+.sheet-foot { padding: 10px 16px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--line); }
+
+.field-label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+
+.work-block {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.time-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.time-row input { flex: 1; min-width: 0; }
+.dash { color: var(--muted); }
+
+input[type="time"], input[type="text"] {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  width: 100%;
+  color-scheme: dark;
+}
+
+.entries-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.entries-head .field-label { margin: 0; }
+.entries { display: flex; flex-direction: column; gap: 10px; }
+.hint { color: var(--muted); font-size: 14px; text-align: center; margin: 14px 0; }
+
+/* Карточка записи: цвет полосы слева задаётся из JS через --c */
+.entry {
+  background: var(--surface-2);
+  border-left: 4px solid var(--c, var(--accent));
+  border-radius: var(--radius);
+  padding: 10px;
+  display: grid; gap: 8px;
+  animation: pop .2s ease-out;
+}
+.entry.conflict { box-shadow: 0 0 0 1px var(--danger); }
+.entry .row { display: flex; gap: 8px; align-items: center; }
+.entry .del { background: none; border: 0; color: var(--danger); font-size: 20px; padding: 2px 8px; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Уведомления ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + var(--safe-bottom)); z-index: 20;
+  transform: translate(-50%, 20px);
+  max-width: 90vw;
+  background: #2b2f3d; border: 1px solid var(--line);
+  padding: 10px 16px; border-radius: 12px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { border-color: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

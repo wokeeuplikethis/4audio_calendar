@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover нужен для корректных отступов на iPhone с "чёлкой" -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <title>Планировщик смен</title>
+
+  <!-- Telegram WebApp SDK (должен подключаться до нашего скрипта) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Google Identity Services: получаем access token без серверной части -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Верхняя панель ===== -->
+  <header class="topbar">
+    <button id="authBtn" class="btn btn-google" type="button">Войти через Google</button>
+    <button id="todayBtn" class="btn" type="button">Сегодня</button>
+  </header>
+
+  <main class="app">
+    <!-- Переключатель месяцев -->
+    <div class="month-nav">
+      <button id="prevMonth" class="icon-btn" type="button" aria-label="Предыдущий месяц">‹</button>
+      <h1 id="monthTitle" class="month-title"></h1>
+      <button id="nextMonth" class="icon-btn" type="button" aria-label="Следующий месяц">›</button>
+    </div>
+
+    <!-- Дни недели (неделя начинается с понедельника) -->
+    <div class="weekdays" aria-hidden="true">
+      <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+    </div>
+
+    <!-- Сетка календаря заполняется из script.js -->
+    <div id="calendarGrid" class="grid" role="grid"></div>
+
+    <!-- Легенда точек -->
+    <div class="legend">
+      <span><i class="dot dot-local"></i>есть расписание</span>
+      <span><i class="dot dot-google"></i>есть событие в Google</span>
+    </div>
+  </main>
+
+  <!-- ===== Нижняя панель (bottom sheet) с расписанием дня ===== -->
+  <div id="backdrop" class="backdrop" hidden></div>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button id="cancelBtn" class="link-btn" type="button">Отмена</button>
+    </div>
+
+    <div class="sheet-body">
+      <!-- Мой рабочий блок -->
+      <div class="work-block">
+        <label class="field-label">Мой рабочий блок</label>
+        <div class="time-row">
+          <input id="workStart" type="time" aria-label="Начало блока">
+          <span class="dash">—</span>
+          <input id="workEnd" type="time" aria-label="Конец блока">
+        </div>
+        <button id="syncBtn" class="btn btn-accent" type="button">Отправить в Google Calendar</button>
+      </div>
+
+      <!-- Подзаписи -->
+      <div class="entries-head">
+        <label class="field-label">Записи</label>
+        <button id="addEntryBtn" class="btn btn-small" type="button">+ Добавить запись</button>
+      </div>
+      <div id="entries" class="entries"></div>
+      <p id="emptyHint" class="hint">Записей пока нет. Нажмите «Добавить запись».</p>
+    </div>
+
+    <div class="sheet-foot">
+      <button id="doneBtn" class="btn btn-accent btn-wide" type="button">Готово</button>
+    </div>
+  </section>
+
+  <!-- Уведомления -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
